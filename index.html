@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Revenue. Different Value.</title>
+<meta name="description" content="Two companies with the same revenue and the same earnings. See what owner dependency and revenue engine quality do to the sale price.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage">
+  <h1>Same Revenue. Different Value.</h1>
+
+  <div class="setup">
+    <label class="type" for="industry">
+      <span>Type of company</span>
+      <select id="industry"></select>
+    </label>
+    <p class="baseline" id="baseline"></p>
+  </div>
+
+  <div class="cards">
+    <section class="card" id="cardA" aria-label="Company A"></section>
+    <section class="card card-b" id="cardB" aria-label="Company B"></section>
+  </div>
+
+  <section class="gap" id="gapBox" aria-live="polite">
+    <div class="gap-label">The Gap</div>
+    <div class="gap-wrap">
+      <div class="gap-amount lockable" id="gapAmount"></div>
+      <div class="lock-badge" aria-hidden="true">&#128274;</div>
+    </div>
+    <div class="gap-sub">Without selling another job</div>
+    <div class="gap-spread lockable" id="gapSpread"></div>
+  </section>
+
+  <div class="unlock" id="unlockRow" hidden>
+    <button type="button" class="nav-btn" id="unlockBtn">Unlock My Full Results &rarr;</button>
+    <p class="fine">&#128274; Free &middot; 30 seconds &middot; We will never share your information.</p>
+  </div>
+
+  <div class="controls">
+    <div class="seg" id="basis" role="group" aria-label="Earnings measure">
+      <button type="button" data-v="ebitda">EBITDA</button>
+      <button type="button" data-v="sde">SDE</button>
+    </div>
+    <div class="seg" id="scenario" role="group" aria-label="How strongly the two drivers move the multiple">
+      <button type="button" data-v="conservative">Conservative</button>
+      <button type="button" data-v="base">Base</button>
+      <button type="button" data-v="aggressive">Aggressive</button>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-panel" id="gateForm" novalidate>
+    <button type="button" class="gate-close" id="gateClose" aria-label="Close">&times;</button>
+    <h2>Where should we send your <span class="grad">full results?</span></h2>
+    <p class="gate-sub">Both valuations, the multiple for each company, and the dollar gap between them, delivered instantly.</p>
+    <label class="gate-label" for="gName">Full Name</label>
+    <input class="gate-input" id="gName" type="text" placeholder="Your name" autocomplete="name">
+    <p class="err" id="eName"></p>
+    <label class="gate-label" for="gRole">Your Role</label>
+    <input class="gate-input" id="gRole" type="text" placeholder="Owner / CEO / Sales Manager" autocomplete="organization-title">
+    <p class="err" id="eRole"></p>
+    <label class="gate-label" for="gCompany">Company Name</label>
+    <input class="gate-input" id="gCompany" type="text" placeholder="Your company" autocomplete="organization">
+    <p class="err" id="eCompany"></p>
+    <label class="gate-label" for="gEmail">Business Email</label>
+    <input class="gate-input" id="gEmail" type="email" inputmode="email" placeholder="you@yourcompany.com" autocomplete="email">
+    <p class="err" id="eEmail"></p>
+    <label class="gate-label" for="gPhone">Mobile Number <span>so we can text you your results</span></label>
+    <input class="gate-input" id="gPhone" type="tel" inputmode="tel" placeholder="(555) 555-5555" autocomplete="tel">
+    <p class="err" id="ePhone"></p>
+    <button type="submit" class="cta-btn" id="gateSubmit">Show My Results &rarr;</button>
+    <p class="fine">&#128274; We will never share your information. No spam, ever.</p>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="valuation-model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
