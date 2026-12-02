@@ -28,6 +28,10 @@
  *     Owner dependency 15% / 29% / 40%: Tax Court key-person discounts (10% to 25%)
  *     and Value Builder offer data. Revenue engine 5% / 12% / 18%: inference only,
  *     no sale data isolates it. Treat every figure here as an assumption.
+ *   ROOFING: an industry row can carry its own EBITDA range and driver effects (7th item).
+ *     Roofing does. It is calibrated to the roofer deal set behind the original graphic:
+ *     at the default inputs it returns 4.5x and 6.2x EBITDA. That deal set outranks the
+ *     public sector proxy for roofers. Its SDE figures are still the construction proxy.
  */
 (function (root) {
   "use strict";
@@ -47,7 +51,8 @@
     ["Beauty","Nail salons",1.74,1.18,2.11,"E"],
     ["Beauty","Massage",2.21,1.5,2.67,"E"],
     ["Beauty","Spas and small med spas",2.31,1.57,2.8,"E"],
-    ["Construction and trades","Roofing, remodeling, GC, painting, flooring, garage door, restoration (sector proxy)",2.65,1.8,3.21,"E"],
+    ["Construction and trades","Roofing",2.65,1.8,3.21,"E",{ebitdaLow:3.9776,ebitdaHigh:6.2,owner:0.472568,engine:0.1955664,note:"Roofing company sales: 4.5x EBITDA for an owner-dependent company, 6.2x for one that runs without the owner (roofer deal set behind the original graphic)."}],
+  ["Construction and trades","Remodeling, GC, painting, flooring, garage door, restoration (sector proxy)",2.65,1.8,3.21,"E"],
     ["Construction and trades","HVAC",2.83,1.99,3.33,"P"],
     ["Construction and trades","Plumbing",2.61,1.66,3.15,"P"],
     ["Construction and trades","Electrical and mechanical contracting",2.77,1.88,3.35,"E"],
@@ -161,8 +166,9 @@
     if (basis === "sde") {
       var est = ind[2] * earnings;
       var f = est < 5e5 ? 0.85 : est < 1e6 ? 1.0 : 1.1; // IBBA size steps 2.0x / 2.8x / 3.1x
-      return { low: ind[3] * f, high: ind[4] * f, label: ind[1] + ", closed sales x SDE" };
+      return { low: ind[3] * f, high: ind[4] * f, label: ind[1] + ", closed sales x SDE", own: ind[6] };
     }
+    if (ind[6]) return { low: ind[6].ebitdaLow, high: ind[6].ebitdaHigh, label: ind[1].toLowerCase() + " deal set, x EBITDA", own: ind[6] };
     var band = EBITDA_BANDS[EBITDA_BANDS.length - 1];
     for (var i = 0; i < EBITDA_BANDS.length; i++) {
       var mid = (EBITDA_BANDS[i].low + EBITDA_BANDS[i].high) / 2;
@@ -175,6 +181,7 @@
   // Multiple for one company. ownerDependency and engineQuality are 0 to 100.
   function multiple(r, ownerDependency, engineQuality, scenario) {
     var e = EFFECTS[scenario] || EFFECTS.base;
+    if (r.own) e = { owner: r.own.owner * e.owner / EFFECTS.base.owner, engine: r.own.engine * e.engine / EFFECTS.base.engine };
     var ownerScore = 1 - clamp(ownerDependency / OWNER_FULL_DISCOUNT_AT, 0, 1); // 1 = runs without the owner
     var engineScore = clamp(engineQuality / 100, 0, 1); // 1 = predictable, owner-independent demand
     var mid = (r.low + r.high) / 2;

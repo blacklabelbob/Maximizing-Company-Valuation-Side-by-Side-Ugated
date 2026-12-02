@@ -80,7 +80,7 @@
       ? "Company B's multiple is " + Math.abs(r.spread).toFixed(1) + "x " + (r.spread >= 0 ? "higher" : "lower") + " on the same " + short(r.earnings) + " of " + word
       : "Multiple and valuation for Company B are locked";
     var ind = r.industry;
-    $("baseline").textContent = "Like-kind sales: " + ind[2].toFixed(2) + "x SDE on average, usually " + ind[3].toFixed(2) + "x to " + ind[4].toFixed(2) + "x" + (ind[5] === "E" ? " (range estimated)" : "") + ".";
+    $("baseline").textContent = ind[6] && state.basis === "ebitda" ? ind[6].note : "Like-kind sales: " + ind[2].toFixed(2) + "x SDE on average, usually " + ind[3].toFixed(2) + "x to " + ind[4].toFixed(2) + "x" + (ind[5] === "E" ? " (range estimated)" : "") + ".";
     $("note").textContent = "Range used: " + r.range.low.toFixed(1) + "x to " + r.range.high.toFixed(1) + "x " + word + " (" + r.range.label + "). Revenue, gross margin and " + word + " are held equal, so the whole gap comes from the multiple. Debt is not included. Estimates only.";
     ["basis", "scenario"].forEach(function (id) {
       $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === state[id] ? "true" : "false"); });
